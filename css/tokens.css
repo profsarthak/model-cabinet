@@ -1,0 +1,221 @@
+/* Copied from the personal-brand repo by tools/copy-tokens.R. Do not edit here. */
+/* COLORS — Sarthak Vedant · Technical Brutalist
+   Near-monochrome: bone paper + near-black ink + ONE hot orange accent.
+   Sage green as an alternate surface (Aeonik-style). Nulls read muted, not coloured. */
+:root{
+  /* ---- Ink (near-black) ---- */
+  --ink-950:#0d0d0b;
+  --ink-900:#161613;   /* PRIMARY INK — text, borders, dark surfaces */
+  --ink-800:#1c1c18;
+  --ink-700:#3a3a33;   /* secondary text on paper */
+  --ink-600:#4e4e45;
+  --ink-500:#5e5e54;   /* muted text */
+
+  /* ---- Paper / neutrals (warm bone) ---- */
+  --paper:#f4f3ec;     /* clean card surface */
+  --bone:#edece3;      /* default page background */
+  --bone-dk:#dcdccf;   /* sunken / deep page bg (folders read against this) */
+  --sage:#dfe2d0;      /* alternate surface — Aeonik green */
+  --sage-dk:#c9cabf;
+  --hair:#b7b6a8;      /* hairline on paper (dashed/secondary) */
+
+  /* ---- Accent: hot orange (the one colour) ---- */
+  --orange-700:#b53c12;
+  --orange-600:#cf4718;
+  --orange-500:#e8531d; /* PRIMARY ACCENT */
+  --orange-400:#f0764a;
+  --orange-200:#f2b48a; /* soft — dither highlights, on-dark accent text */
+  --orange-100:#fbe0d3;
+
+  /* ---- Null / muted signal (against-expectation, disabled) ---- */
+  --null-fg:#8a8a7e;    /* olive-grey; pair with str/dashed, never shouts */
+  --null-bg:#e4e3d8;
+
+  /* ================= SEMANTIC ALIASES ================= */
+  --text-strong:var(--ink-900);
+  --text-body:var(--ink-700);
+  --text-muted:var(--ink-500);
+  --text-faint:var(--null-fg);
+  --text-accent:var(--orange-600);
+  --text-on-dark:#edece3;
+  --text-on-dark-muted:#8a8a7e;
+
+  --surface-page:var(--bone);
+  --surface-page-deep:var(--bone-dk);
+  --surface-card:var(--paper);
+  --surface-card-warm:var(--sage);
+  --surface-sunken:var(--null-bg);
+  --surface-inverse:var(--ink-900);
+  --surface-inverse-deep:var(--ink-950);
+
+  --border-subtle:var(--hair);
+  --border-strong:var(--ink-900);   /* brutalist default: hard black line */
+  --border-on-dark:#34342c;
+
+  --accent:var(--orange-500);
+  --accent-hover:var(--orange-600);
+  --accent-soft:var(--orange-100);
+  --accent-on-dark:var(--orange-200);
+  --signal-null:var(--null-fg);
+  --signal-null-soft:var(--null-bg);
+
+  /* data-viz sequence: highlight orange, then ink shades, muted null */
+  --viz-1:var(--orange-500);
+  --viz-2:var(--ink-900);
+  --viz-3:var(--ink-500);
+  --viz-4:var(--hair);
+  --viz-null:var(--null-fg);
+
+  /* ---- Categorical palette (ONLY for true nominal data: community
+     detection, cluster maps, multi-series where hue = identity, not scale).
+     Six muted, evenly-spaced hues sharing one value/chroma register so none
+     shouts over the others — the brand orange leads, then max-contrast teal,
+     then ochre / slate / olive / plum around the wheel. Never use these for
+     emphasis, sequential, or diverging data — that stays --viz-* / orange.
+     Assign strictly by index in this order for best adjacent separation. */
+  --cat-1:var(--orange-500);   /* brand orange — warm red   */
+  --cat-2:#2b7a74;             /* teal        — blue-green   */
+  --cat-3:#b0851d;             /* ochre       — gold         */
+  --cat-4:#3f5c78;             /* slate       — blue         */
+  --cat-5:#6f7a37;             /* olive       — yellow-green */
+  --cat-6:#7c4a63;             /* plum        — magenta      */
+  --cat-rest:var(--null-fg);   /* overflow / "other" bucket beyond 6 */
+
+  --link:var(--orange-600);
+  --link-hover:var(--orange-700);
+
+  --selection-bg:var(--orange-500);
+  --selection-fg:#ffffff;
+}
+::selection{background:var(--selection-bg);color:var(--selection-fg)}
+
+/* TYPOGRAPHY — Technical Brutalist
+   Display: Space Grotesk (tight, uppercase-friendly headlines)
+   Mono:    Space Mono (technical chrome — labels, /01 numbers, SYS.TIME, metadata)
+   Mono-alt:JetBrains Mono (data tables, code, dense readouts)
+   Body:    IBM Plex Sans (long-form reading; italic for asides) */
+:root{
+  --font-display:'Space Grotesk','Arial Narrow',system-ui,sans-serif;
+  --font-mono:'Space Mono','SF Mono',ui-monospace,monospace;
+  --font-mono-alt:'JetBrains Mono','SF Mono',ui-monospace,monospace;
+  --font-body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+
+  /* weights */
+  --fw-regular:400; /* @kind font */
+  --fw-medium:500; /* @kind font */
+  --fw-semibold:600; /* @kind font */
+  --fw-bold:700; /* @kind font */
+
+  /* type scale (px) */
+  --text-xs:11px;
+  --text-sm:13px;
+  --text-base:15px;
+  --text-md:17px;
+  --text-lg:20px;
+  --text-xl:24px;
+  --text-2xl:30px;
+  --text-3xl:38px;
+  --text-4xl:48px;
+  --text-5xl:64px;
+  --text-6xl:88px;
+
+  /* line heights */
+  --lh-tight:0.92; /* @kind font */
+  --lh-snug:1.08; /* @kind font */
+  --lh-normal:1.5; /* @kind font */
+  --lh-relaxed:1.7; /* @kind font */
+
+  /* letter spacing */
+  --ls-display:-.045em; /* huge display caps @kind font */
+  --ls-tight:-.03em; /* display headlines @kind font */
+  --ls-snug:-.02em; /* @kind font */
+  --ls-normal:0; /* @kind font */
+  --ls-mono:.06em; /* mono body @kind font */
+  --ls-wide:.1em; /* mono labels @kind font */
+  --ls-wider:.14em; /* eyebrows @kind font */
+  --ls-widest:.18em; /* section tags @kind font */
+
+  /* ---- role tokens ---- */
+  --type-display:var(--fw-bold) var(--text-6xl)/var(--lh-tight) var(--font-display);
+  --type-h1:var(--fw-bold) var(--text-5xl)/var(--lh-tight) var(--font-display);
+  --type-h2:var(--fw-bold) var(--text-4xl)/var(--lh-snug) var(--font-display);
+  --type-h3:var(--fw-semibold) var(--text-2xl)/var(--lh-snug) var(--font-display);
+  --type-h4:var(--fw-semibold) var(--text-lg)/var(--lh-snug) var(--font-display);
+  --type-body:var(--fw-regular) var(--text-md)/var(--lh-relaxed) var(--font-body);
+  --type-body-sm:var(--fw-regular) var(--text-base)/var(--lh-normal) var(--font-body);
+  --type-small:var(--fw-regular) var(--text-sm)/var(--lh-normal) var(--font-body);
+
+  /* mono chrome */
+  --type-eyebrow:var(--fw-400) var(--text-xs)/1 var(--font-mono);
+  --type-label:var(--fw-regular) var(--text-sm)/1 var(--font-mono);
+  --type-stat:var(--fw-bold) var(--text-4xl)/1 var(--font-display);
+}
+
+/* SPACING — 4px base grid */
+:root{
+  --space-0:0;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:20px;
+  --space-6:24px;
+  --space-8:32px;
+  --space-10:40px;
+  --space-12:48px;
+  --space-16:64px;
+  --space-20:80px;
+  --space-24:96px;
+  --space-32:128px;
+
+  /* semantic rhythm */
+  --gutter:var(--space-6);          /* default gap between UI elements */
+  --stack-tight:var(--space-2);
+  --stack:var(--space-4);
+  --stack-loose:var(--space-8);
+  --section-y:var(--space-24);      /* vertical section padding */
+  --page-max:1120px;                /* content column max width */
+  --prose-max:660px;                /* long-form reading measure */
+}
+
+/* EFFECTS — Technical Brutalist
+   Square corners, hard 1.5px ink borders, HARD offset shadows (no blur).
+   Hover = shift toward the shadow (translate); press = settle flat.
+   Calm, quick motion. No bounces. */
+:root{
+  /* radii — mostly square. Pill only for the Aeonik-style toggle/capsule. */
+  --radius-xs:0;
+  --radius-sm:0;
+  --radius-md:0;      /* buttons, inputs — square */
+  --radius-lg:0;      /* cards — square */
+  --radius-xl:0;
+  --radius-2xl:0;
+  --radius-pill:40px; /* capsule toggles / rings only */
+
+  /* borders — the brutalist hard line */
+  --bw:1.5px;
+  --border-hairline:1px solid var(--border-subtle);
+  --border-card:1.5px solid var(--ink-900);
+  --border-focus:1.5px solid var(--orange-500);
+
+  /* shadows — HARD offset, no blur, ink-coloured */
+  --shadow-xs:2px 2px 0 var(--ink-900);
+  --shadow-sm:3px 3px 0 var(--ink-900);
+  --shadow-card:5px 5px 0 var(--ink-900);
+  --shadow-lg:8px 8px 0 var(--ink-900);
+  --shadow-accent:5px 5px 0 var(--orange-500);
+  --shadow-focus:3px 3px 0 var(--orange-500);
+
+  /* motion */
+  --ease-standard:cubic-bezier(.2,.6,.2,1); /* @kind other */
+  --ease-out:cubic-bezier(.16,.84,.44,1); /* @kind other */
+  --dur-fast:110ms; /* @kind other */
+  --dur:170ms; /* @kind other */
+  --dur-slow:280ms; /* @kind other */
+  --transition:all var(--dur) var(--ease-standard); /* @kind other */
+
+  /* interaction — brutalist cards/buttons shift toward their shadow on hover */
+  --hover-shift:translate(-3px,-3px); /* @kind other */
+  --press-shift:translate(0,0); /* @kind other */
+}
+

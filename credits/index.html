@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credits and licences · Model Cabinet</title>
+<meta name="description" content="Who made Model Cabinet, and the software it is built on.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23161613'/%3E%3Cpolygon points='16,5 27,16 16,27 5,16' fill='%23e8531d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="status"><div class="wrap"><div><a href="../"><span class="dot" aria-hidden="true">◆</span>MODEL CABINET</a></div></div></header>
+<main>
+<div class="subhead"><div class="wrap"><div><div class="k">/ Credits</div><h1>Credits and licences</h1></div><div><p>Who made this, and the software it stands on.</p></div></div></div>
+<div class="wrap credits prose">
+  <h2>The site</h2>
+  <p>Model Cabinet is made by <a href="https://profsarthak.github.io/">Sarthak Mohanty</a>. The models re-create published work. Each model page names the paper it follows and says where it departs from it.</p>
+
+  <h2>Reuse it</h2>
+  <p>© 2026 Sarthak Mohanty. You may reuse this work, for any purpose, under two licences.</p>
+  <table>
+    <tr><th scope="col">What</th><th scope="col">Licence</th><th scope="col">What it asks of you</th></tr>
+    <tr><td>Code: the models, the R script each page exports, and the site's own scripts and styles</td><td><a href="../LICENSE.txt">MIT</a></td><td>Keep the copyright and licence notice with it</td></tr>
+    <tr><td>Text, pictures and design</td><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td><td>Credit Sarthak Mohanty, link to the licence, and say if you changed anything</td></tr>
+  </table>
+  <p>These licences don't cover the previews of <a href="https://profsarthak.github.io/quant-social-scientist/">The Quantitative Social Scientist</a>, anything quoted from the papers the models follow, or the software and typefaces below, which have licences of their own.</p>
+
+  <h2>R, in your browser</h2>
+  <p>The models are written in <a href="https://www.r-project.org/">R</a>. Your browser runs a copy of R built for the web by the <a href="https://github.com/r-wasm/webr">webR</a> project, and this site hands you that copy.</p>
+  <table>
+    <tr><th scope="col">Software</th><th scope="col">Version</th><th scope="col">Licence</th><th scope="col">Source code</th></tr>
+    <tr><td>webR</td><td>0.6.0</td><td>GNU GPL version 3 for the built files</td><td><a href="https://github.com/r-wasm/webr/tree/v0.6.0">github.com/r-wasm/webr</a></td></tr>
+    <tr><td>R</td><td>4.6.0</td><td>GNU GPL <a href="https://www.r-project.org/Licenses/GPL-2">version 2</a> and <a href="https://www.r-project.org/Licenses/GPL-3">version 3</a></td><td><a href="https://cran.r-project.org/src/base/R-4/R-4.6.0.tar.gz">R-4.6.0.tar.gz</a></td></tr>
+  </table>
+  <p>Both are free software: you may use, share and change them under those licences, and they come without any warranty. webR also contains other software, listed with its licences in <a href="../webr/LICENSE.md">webR's licence file</a>, which includes the full text of the GPL version 3.</p>
+  <p>One file differs from webR's own release. In <code>R.js</code>, the <a href="https://github.com/posit-dev/shinylive">Shinylive</a> project took out one condition, <code>if(!hasByteServing)</code>, so that R fetches each file whole and not in pieces, which suits GitHub Pages. The other files are as webR published them.</p>
+
+  <h2>Typefaces</h2>
+  <p>Space Grotesk, Space Mono, JetBrains Mono and IBM Plex Sans, all under the <a href="https://openfontlicense.org/">SIL Open Font License</a>. They load from Google Fonts, so your browser asks Google for them.</p>
+
+  <h2>Your data</h2>
+  <p>This site has no accounts, cookies or visitor statistics of its own. The models run on your own device, and a network you upload never leaves it. GitHub hosts the site, and it logs visitors' IP addresses for security, as it does for every site it hosts.</p>
+</div>
+</main>
+<div class="wrap"><footer class="foot-line made"><span>Made by <a href="https://profsarthak.github.io/">Sarthak Mohanty</a></span><span><a href="../credits/">Credits and licences</a></span></footer></div>
+</body>
+</html>

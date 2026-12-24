@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threshold cascades · Model Cabinet</title>
+<meta name="description" content="When can one adopter tip a whole network? Each person adopts once a threshold share of their neighbours (the people they are tied to) has adopted. One seed starts. Some cascades die out at once; others go global. Much depends on the average degree, the number of ties per person.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23161613'/%3E%3Cpolygon points='16,5 27,16 16,27 5,16' fill='%23e8531d'/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Model Cabinet"><meta property="og:title" content="Threshold cascades"><meta property="og:description" content="When can one adopter tip a whole network?">
+<meta property="og:url" content="https://profsarthak.github.io/model-cabinet/threshold-cascades/"><meta property="og:image" content="https://profsarthak.github.io/model-cabinet/img/threshold-cascades.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Threshold cascades, a simulation: When can one adopter tip a whole network?"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/site.css">
+<script type="application/json" id="model">{"slug":"threshold-cascades","version":"0.2.0","number":"001","title":"Threshold cascades","shelf":"Networks","drawer":"One person adopts. Who follows?","question":"When can one adopter tip a whole network?","lede":"Each person adopts once a threshold share of their neighbours (the people they are tied to) has adopted. One seed starts. Some cascades die out at once; others go global. Much depends on the average degree, the number of ties per person.","paper":{"cite":"Watts (2002)","title":"A simple model of global cascades on random networks","where":"PNAS 99(9), 5766–5771","url":"https://doi.org/10.1073/pnas.082090499"},"lead":"network","global":0.05,"params":[{"key":"z","symbol":"z","name":"Average degree","unit":"ties per person","value":4,"published":null,"slider":[0.5,18,0.1],"literature":[0.8,16],"main":true,"source":"Watts (2002), Fig. 1","note":"How many neighbours people have on average. Watts varies it and gives no single value, so starting at 4 is my choice.","not_for":["mixed"],"why_not":"In a fully mixed population everyone is tied to everyone, so there is no average degree to set."},{"key":"phi","symbol":"φ","name":"Adoption threshold","unit":"of neighbours","value":0.18,"published":0.18,"slider":[0.01,0.6,0.01],"literature":[0.1,0.25],"main":true,"source":"Watts (2002), Figs 1 and 2","note":"The share of a person's neighbours that must adopt before they do."},{"key":"n","symbol":"n","name":"Population size","unit":"people","value":10000,"published":10000,"slider":[100,20000,100],"literature":[1000,10000],"integer":true,"source":"Watts (2002), Figs 1 to 3"},{"key":"sigma","symbol":"σ","name":"Threshold heterogeneity","unit":"standard deviation","value":0,"published":0,"slider":[0,0.3,0.01],"literature":[0,0.1],"source":"Watts (2002), Fig. 4a","note":"How much thresholds differ between people. At 0 everyone has the same one. Above 0 they follow a normal distribution, truncated at 0 and 1."},{"key":"seeds","symbol":"s","name":"Seeds","unit":"people","value":1,"published":1,"slider":[1,200,1],"literature":[1,1],"integer":true,"source":"Watts (2002), p. 5768","note":"The initial adopters, chosen at random."},{"key":"delay","symbol":"d","name":"Adoption delay","unit":"steps","value":0,"published":0,"slider":[0,10,1],"literature":[0,0],"integer":true,"extra":true,"source":"Not in the paper","note":"The lag between reaching the threshold and adopting."},{"key":"moved","symbol":"p","name":"Rewiring probability","unit":"share of ties","value":0.1,"published":null,"slider":[0,1,0.01],"literature":null,"only_for":["small_world"],"extra":true,"source":"Not in this paper","note":"The chance that a tie is moved to a random person, from Watts and Strogatz (1998). Starting at 0.1 is my choice."}],"networks":[{"key":"random","name":"Random","what":"Uniform random graph (Erdős–Rényi): every pair of people is tied with the same probability.","status":"published"},{"key":"small_world","name":"Small world","what":"Watts–Strogatz: high clustering, plus a few long-range shortcuts.","status":"extra"},{"key":"scale_free","name":"Scale-free","what":"Barabási–Albert: preferential attachment gives a few hubs very many ties.","status":"extra"},{"key":"lattice","name":"Ring lattice","what":"Everyone is tied to their nearest neighbours on a ring: high clustering and long paths.","status":"extra"},{"key":"mixed","name":"Fully mixed","what":"A complete graph: everyone is tied to everyone, so structure plays no part.","status":"extra"}],"views":{"network":{"number":"01","name":"Network","what":"Who is tied to whom"},"loops":{"number":"02","name":"Loops","what":"Feedback, stocks and tipping points"},"agents":{"number":"03","name":"Agents","what":"Every person, stacked by degree (number of ties)"}},"files":["r/networks.R","r/drawn.R","r/measures.R","models/threshold-cascades/rules.R","models/threshold-cascades/page.R"]}</script>
+</head>
+<body>
+<header class="status"><div class="wrap">
+  <div><a href="../"><span class="dot" aria-hidden="true">◆</span>MODEL CABINET</a></div>
+  <div class="live" id="live"></div>
+  <div class="quiet">SYS.TIME <span id="clock"></span></div>
+</div></header>
+
+<main>
+<div class="subhead"><div class="wrap">
+  <div><div class="k">/ 001 — Networks</div><h1>Threshold cascades</h1></div>
+  <div><p><b>When can one adopter tip a whole network?</b> Each person adopts once a threshold share of their neighbours (the people they are tied to) has adopted. One seed starts. Some cascades die out at once; others go global. Much depends on the average degree, the number of ties per person.</p></div>
+</div></div>
+
+<div class="wrap">
+  <section class="result" aria-label="Result">
+    <div class="stat" id="stat">&nbsp;</div>
+    <div><p class="say" id="say" aria-live="polite">R is loading. You can read on meanwhile.</p><p class="sub" id="sub"></p></div>
+    <div class="asp"><p class="badge" id="badge">Watts's settings</p><br><button class="btn small" id="published" style="margin-top:8px">↺ As published</button></div>
+  </section>
+
+  <p class="note" id="notice" role="status" hidden></p>
+  <div class="tabs" role="tablist" aria-label="Views"><button role="tab" data-view="network" aria-selected="true">Network</button><button role="tab" data-view="loops" aria-selected="false">Loops</button><button role="tab" data-view="agents" aria-selected="false">Agents</button></div>
+  <section class="stage" aria-label="The run, in three views"><section class="card view main" data-view="network" aria-label="Network view"><span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span><header><span class="label"><span class="n">/01</span><b>Network</b> <span class="what">— Who is tied to whom</span></span><button class="btn small enlarge" aria-label="Make Network the main view">Enlarge</button></header><div class="body"><div class="loading"><div><p class="label what-now">Downloading R</p><div class="bar"><i></i></div><p class="hint long"></p></div></div></div><div class="foot"><span><span class="key"><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="#e8531d" stroke="#161613" stroke-width="1.3"/></svg>Adopted</span><span class="key"><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="#f4f3ec" stroke="#161613" stroke-width="1.3"/></svg>Not adopted</span><span class="key"><svg width="16" height="16"><circle cx="8" cy="8" r="4" fill="#e8531d" stroke="#161613" stroke-width="1.3"/><circle cx="8" cy="8" r="7" fill="none" stroke="#161613"/></svg>Adopted this step</span></span><span id="drawn"></span></div></section>
+<section class="card view" data-view="loops" aria-label="Loops view"><span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span><header><span class="label"><span class="n">/02</span><b>Loops</b> <span class="what">— Feedback, stocks and tipping points</span></span><button class="btn small enlarge" aria-label="Make Loops the main view">Enlarge</button></header><div class="body"><div class="loading"><div><p class="label what-now">Downloading R</p><div class="bar"><i></i></div><p class="hint long"></p></div></div></div><div class="foot"></div></section>
+<section class="card view" data-view="agents" aria-label="Agents view"><span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span><header><span class="label"><span class="n">/03</span><b>Agents</b> <span class="what">— Every person, stacked by degree (number of ties)</span></span><button class="btn small enlarge" aria-label="Make Agents the main view">Enlarge</button></header><div class="body"><div class="loading"><div><p class="label what-now">Downloading R</p><div class="bar"><i></i></div><p class="hint long"></p></div></div></div><div class="foot"><span><span class="key"><svg width="10" height="10"><rect width="10" height="10" fill="#e8531d"/></svg>Adopted</span><span class="key"><svg width="10" height="10"><rect width="10" height="10" fill="#161613"/></svg>Adopted this step</span><span class="key"><svg width="10" height="10"><rect width="10" height="10" fill="#b7b6a8"/></svg>Not adopted</span></span><span>Percentages: adoption rate at each degree</span></div></section></section>
+
+  <section class="card desk" aria-label="Controls">
+    <div class="transport">
+      <button class="btn primary" id="play">▶ Play</button>
+      <button class="btn" id="back" aria-label="One step back">◀ Step</button>
+      <button class="btn" id="next" aria-label="One step forward">Step ▶</button>
+      <input class="scrub" type="range" id="scrub" min="0" max="1" value="0" aria-label="Step">
+      <span class="at" id="at"></span>
+      <button class="btn" id="seed">New random seed</button>
+    </div>
+    <div class="params keys" data-params="main">
+      <div class="choices"><span class="name mono" id="net-name">Network</span><div class="row" role="radiogroup" aria-labelledby="net-name"></div><p class="hint" id="net-what"></p><input type="file" id="file" accept=".csv,.tsv,.txt,.edges,.edgelist,text/plain,text/csv" hidden aria-label="File with a list of ties"></div>
+    </div>
+  </section>
+
+  <section class="card panel" id="lab" aria-labelledby="h-lab">
+    <header><h2 id="h-lab">Experiments</h2><div class="labtabs" role="tablist" aria-label="Kind of experiment"><button role="tab" data-pane="compare" aria-selected="true">Compare</button><button role="tab" data-pane="repeat" aria-selected="false">Repeat</button><button role="tab" data-pane="sweep" aria-selected="false">Sweep</button></div></header>
+    <div class="pane" data-pane="compare">
+      <p class="hint">Two runs side by side, on the same clock. Keep the random seed fixed to see the effect of one change alone.</p>
+      <div class="labrow"><button class="btn" id="pin">Pin this run as A</button><span class="hint" id="compare-hint">Then change a setting: run B is always the live one above.</span></div>
+      <div id="compare-body" hidden>
+        <div class="pair"><figure><figcaption class="mono"><svg width="26" height="8"><path d="M0 4H26" stroke="#161613" stroke-width="2" stroke-dasharray="6 4"/></svg> <span id="cap-a"></span></figcaption><div class="mini" id="net-a"></div></figure><figure><figcaption class="mono"><svg width="26" height="8"><path d="M0 4H26" stroke="#e8531d" stroke-width="3"/></svg> <span id="cap-b"></span></figcaption><div class="mini" id="net-b"></div></figure></div>
+        <div class="fig" id="compare-chart"></div>
+        <div class="scroll"><table class="table" id="compare-table"></table></div>
+      </div>
+    </div>
+    <div class="pane" data-pane="repeat" hidden>
+      <p class="hint">The same settings with many random seeds: a new network and new seeds each time. One run can mislead, so look at the distribution.</p>
+      <div class="labrow"><label class="mono">Runs <select id="repeat-n"><option>50</option><option selected>100</option><option>500</option></select></label><button class="btn go" id="repeat-go">Run them</button><button class="btn stop" hidden>Stop</button><div class="bar"><i id="repeat-bar"></i></div></div>
+      <p class="note" id="repeat-warn" role="status" hidden></p><div class="fig" id="repeat-chart"></div><p class="say2" id="repeat-say" aria-live="polite"></p><p class="note" id="repeat-old" hidden>These results are for earlier settings.</p>
+      <button class="btn small" id="repeat-csv" hidden>Download these runs (CSV)</button>
+    </div>
+    <div class="pane" data-pane="sweep" hidden>
+      <p class="hint">One parameter varied over a range, with everything else held fixed and several random seeds at each value.</p>
+      <div class="labrow"><label class="mono">Parameter <select id="sweep-what"></select></label><label class="mono">From <input type="number" id="sweep-from" step="any"></label><label class="mono">to <input type="number" id="sweep-to" step="any"></label><label class="mono">Values <select id="sweep-k"><option>8</option><option selected>16</option><option>31</option></select></label><label class="mono">Runs each <select id="sweep-n"><option>10</option><option selected>20</option><option>50</option></select></label><button class="btn go" id="sweep-go">Run the sweep</button><button class="btn stop" hidden>Stop</button><div class="bar"><i id="sweep-bar"></i></div></div>
+      <p class="note" id="sweep-warn" role="status" hidden></p><div class="fig" id="sweep-chart"></div><p class="say2" id="sweep-say" aria-live="polite"></p><p class="note" id="sweep-old" hidden>These results are for earlier settings.</p>
+      <button class="btn small" id="sweep-csv" hidden>Download these runs (CSV)</button>
+    </div>
+  </section>
+
+  <div class="panels">
+    <div class="side">
+      <section class="card panel" aria-labelledby="h-set">
+        <header><h2 id="h-set">More settings</h2></header>
+        <div class="params" data-params="more"></div>
+        <p class="hint" style="margin-top:18px">On every slider, the grey band is the range explored in the paper and the thin line is the published value. You can go outside it; the page then says there is nothing to compare with.</p>
+      </section>
+      <section class="card panel" aria-labelledby="h-net">
+        <header><h2 id="h-net">Network structure</h2><button class="btn small" id="groups">Detect communities</button></header>
+        <dl class="facts" id="facts"></dl>
+      </section>
+    </div>
+    <div class="side">
+      <section class="card panel" aria-labelledby="h-act">
+        <header><h2 id="h-act">Intervene</h2><span class="mono" id="act-at"></span></header>
+        <div class="acts"><button class="btn" id="shock">Shock</button><button class="btn" id="hub">Remove the largest hub</button><button class="btn" id="move">Rewire 10% of ties</button></div>
+        <p class="hint" style="margin-top:10px">An intervention takes effect at the next step. Pause or step back first to catch a cascade in progress.</p>
+        <p class="note" id="act-note" role="status" hidden></p>
+        <ul class="done" id="done"></ul>
+      </section>
+      <section class="card panel" aria-labelledby="h-who">
+        <header><h2 id="h-who">Inspect an agent</h2></header>
+        <form class="lookup" id="find"><label class="mono" for="who">Person</label><input id="who" type="number" min="1" inputmode="numeric"><button class="btn small">Show</button></form>
+        <div class="who" aria-live="polite"></div>
+      </section>
+      <section class="card panel" aria-labelledby="h-save">
+        <header><h2 id="h-save">Save and share</h2></header>
+        <div class="acts"><button class="btn" id="link">Copy a link to this run</button><button class="btn" id="script">R script that reproduces it</button><button class="btn" id="png">This view (PNG)</button><button class="btn" id="csv-steps">Time series (CSV)</button><button class="btn" id="csv-agents">Every agent (CSV)</button></div>
+        <p class="hint" id="save-say" role="status" style="margin-top:10px">A link stores the model version, settings, random seed and interventions, so it reproduces the run exactly.</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="words" id="how" aria-labelledby="h-how">
+    <header class="wordhead"><span class="mono">/ How it works</span><h2 id="h-how">Why some cascades take everyone</h2><p class="hint">Each button sets up the run at the top of the page, replacing your current settings. <b>As published</b> brings back Watts's.</p></header>
+    <section class="step"><div class="prose"><h3>The rule: adopt when enough neighbours have</h3><p>Each person watches their <strong>neighbours</strong>, the people they are tied to. Once a threshold share of them has adopted, the person adopts too, and never goes back. One randomly chosen person, the <strong>seed</strong>, starts. The rest follows from who is tied to whom.</p>
+<p>Economists call problems like this <em>binary decisions with externalities</em>: there are two options, and which one looks better depends on what other people choose. Watts lists fads, riots, competing technologies and the spread of innovations among the cases that fit.</p>
+<p>The threshold is a <strong>share</strong>, not a count. The more neighbours you have, the less any one of them moves you. Most of what follows comes from that.</p>
+<div class="shows"><button class="btn show" data-show="{&quot;params&quot;:{},&quot;seed&quot;:1,&quot;view&quot;:&quot;network&quot;,&quot;step&quot;:0,&quot;play&quot;:true}">Watch the published run</button></div></div><aside><a class="qss card" href="https://profsarthak.github.io/quant-social-scientist/content/complexity/cascades-and-clusters.html"><span class="mono">Where does a threshold like this come from?</span><b>Cascading Behaviour: Thresholds, Clusters &amp; Collective Action</b><span>When the value of a behaviour depends on how many of your neighbours share it, each person adopts once a threshold fraction q of neighbours has.</span><span class="mono go-on">Read on QSS →</span></a><a class="qss card" href="https://profsarthak.github.io/quant-social-scientist/content/complexity/information-cascades.html"><span class="mono">What if people copy because others may know something?</span><b>Information Cascades: Rational Herding</b><span>When you can see what other people do but not what they know, it can be perfectly rational to ignore your own private information and imitate them.</span><span class="mono go-on">Read on QSS →</span></a></aside></section>
+<section class="step"><div class="prose"><h3>Vulnerable and stable people</h3><p>At a threshold of 0.18, someone with five ties adopts after a single neighbour, because one in five is 20%. Someone with six ties needs two, because one in six is only 17%. Watts calls the first kind <strong>vulnerable</strong> and everyone else <strong>stable</strong>. In the language of innovation, the vulnerable are the early adopters.</p>
+<p>In the published run, 77% of people are vulnerable. That share is not enough by itself: a cascade takes off only if vulnerable people are tied to one another across the whole network, so that one can tip the next. Watts’s term is a <em>percolating vulnerable cluster</em>.</p>
+<p>Step 6 of the published run shows the line between the two. Of the people with five ties, 36% have adopted; of those with six, 8%.</p>
+<div class="shows"><button class="btn show" data-show="{&quot;params&quot;:{},&quot;seed&quot;:1,&quot;view&quot;:&quot;agents&quot;,&quot;step&quot;:6,&quot;play&quot;:false}">See degree 5 and degree 6 part ways</button></div></div><aside><a class="qss card" href="https://profsarthak.github.io/quant-social-scientist/content/complexity/network-structure-and-metrics.html"><span class="mono">What do degree, components and path length measure?</span><b>Network Structure &amp; Metrics</b><span>With the adjacency matrix in hand, a small vocabulary of metrics characterises a network’s shape: distances (how many hops separate nodes), components (what’s reachable from what), density (how many of the possible edges exist), and clustering (how tightly neighbourhoods close into triangles).</span><span class="mono go-on">Read on QSS →</span></a></aside></section>
+<section class="step"><div class="prose"><h3>The cascade window: too sparse, too dense</h3><p>A network can stop a cascade in two ways. With <strong>too few ties</strong> it falls into fragments, and there is no giant component to travel through. With <strong>too many</strong>, one adopter is only a small share of anyone’s neighbours, so almost everyone is stable: at an average degree of 9, only 12% of people are vulnerable.</p>
+<p>Between the two lies the <strong>cascade window</strong>. For a threshold of 0.18, Watts’s formula puts it between 1.02 and 5.76 ties per person. The edges are tipping points: a small change in average degree moves the network from never cascading to cascading.</p>
+<div class="shows"><button class="btn show" data-show="{&quot;params&quot;:{&quot;z&quot;:0.8},&quot;seed&quot;:1,&quot;view&quot;:&quot;loops&quot;,&quot;step&quot;:&quot;end&quot;,&quot;play&quot;:false}">Too sparse: 0.8 ties</button><button class="btn show" data-show="{&quot;params&quot;:{&quot;z&quot;:9},&quot;seed&quot;:1,&quot;view&quot;:&quot;loops&quot;,&quot;step&quot;:&quot;end&quot;,&quot;play&quot;:false}">Too dense: 9 ties</button></div></div><aside><a class="qss card" href="https://profsarthak.github.io/quant-social-scientist/content/complexity/random-graphs-erdos-renyi.html"><span class="mono">Why does a giant component appear so suddenly?</span><b>Random Graphs: The Erdős–Rényi Model</b><span>Before you can say a real network is special, you need a baseline of pure randomness. The Erdős–Rényi (ER) model supplies it: take N nodes and connect each pair independently with probability p.</span><span class="mono go-on">Read on QSS →</span></a><a class="qss card" href="https://profsarthak.github.io/quant-social-scientist/content/complexity/bifurcations-and-tipping-points.html"><span class="mono">What makes a tipping point tip?</span><b>Bifurcations &amp; Tipping Points</b><span>A smooth cause can have a sudden effect. Let a parameter drift slowly (a forest growing, a price creeping, a policy tightening) and the system’s equilibria drift with it, until two of them collide and vanish.</span><span class="mono go-on">Read on QSS →</span></a></aside></section>
+<section class="step"><div class="prose"><h3>Robust, yet fragile</h3><p>Near the upper edge something odd happens. At 5.8 ties per person I ran 100 networks. In 89 of them the cascade died out, never reaching more than 68 people. In the other 11 it took more than 99% of the population. Nothing in the settings tells you which you will get.</p>
+<p>Once a cascade has taken the vulnerable cluster, stable people no longer face one adopter among many. They face several, and they tip too. So a cascade that gets that far rarely stops halfway. Watts describes systems like this as <em>robust yet fragile</em>: they absorb shock after shock, then give way to one that looked like all the others.</p>
+<p>(5.8 is just past the edge the formula gives. The formula assumes an infinitely large network, and with 10,000 people the edge is slightly blurred.)</p>
+<div class="shows"><button class="btn show" data-show="{&quot;params&quot;:{&quot;z&quot;:5.8},&quot;seed&quot;:1,&quot;view&quot;:&quot;network&quot;,&quot;step&quot;:&quot;end&quot;,&quot;play&quot;:false}">Random seed 1: 4 adopters</button><button class="btn show" data-show="{&quot;params&quot;:{&quot;z&quot;:5.8},&quot;seed&quot;:3,&quot;view&quot;:&quot;network&quot;,&quot;step&quot;:&quot;end&quot;,&quot;play&quot;:false}">Random seed 3: 9,967 adopters</button></div></div><aside><a class="qss card" href="https://profsarthak.github.io/quant-social-scientist/content/complexity/network-robustness.html"><span class="mono">Why do some networks shatter instead of fading?</span><b>Network Robustness &amp; Cascading Failures</b><span>A network does not wear out gradually; it holds together until a threshold and then shatters. Where that threshold sits depends on just two numbers from the degree distribution.</span><span class="mono go-on">Read on QSS →</span></a></aside></section>
+<section class="step"><div class="prose"><h3>Two kinds of variety, opposite effects</h3><p>People differ in how easily they are persuaded, and in how many ties they have. Watts finds that the two kinds of <strong>heterogeneity</strong> pull in opposite directions. Varied thresholds make global cascades <em>more</em> likely, because some well-connected people now have low thresholds and can carry the cascade on. Varied degree makes them <em>less</em> likely, because the people who are vulnerable for having few ties also have few people to pass it to.</p>
+<p>The first is easy to see. At an average degree of 9 nothing happens when everyone has the same threshold. Let thresholds vary with a standard deviation of 0.1, and the same network goes global.</p>
+<div class="shows"><button class="btn show" data-show="{&quot;params&quot;:{&quot;z&quot;:9,&quot;sigma&quot;:0.1},&quot;seed&quot;:1,&quot;view&quot;:&quot;agents&quot;,&quot;step&quot;:&quot;end&quot;,&quot;play&quot;:false}">The same 9 ties, with varied thresholds</button></div></div><aside><a class="qss card" href="https://profsarthak.github.io/quant-social-scientist/content/complexity/spreading-on-networks.html"><span class="mono">How does this differ from the spread of a disease?</span><b>Spreading on Networks: Contagion &amp; Diffusion</b><span>Classical epidemiology assumes everyone mixes with everyone. Real contagion (viral, informational, behavioural) moves node by node along the edges of a contact network, so structure is destiny.</span><span class="mono go-on">Read on QSS →</span></a></aside></section>
+  </section>
+
+  <section class="words" id="real" aria-labelledby="h-real">
+    <header class="wordhead"><span class="mono">/ In the real world</span><h2 id="h-real">Where the idea has been put to work</h2><p class="hint">Three studies, with where each fits this model and where it doesn't. The label says what kind of support it gives.</p></header>
+    <div class="apps"><article class="card app"><p class="badge">Tests the idea</p><h3>A health forum spreads further through clusters</h3><div class="prose"><p><strong>The study.</strong> Centola placed 1,528 volunteers in online communities and gave each six or eight anonymous “health buddies”. Half the communities were clustered lattices. The other half were random networks with the same number of ties each. One seed started each run, and the behaviour was signing up for a health forum.</p>
+<p><strong>The finding.</strong> On average 54% adopted in the clustered networks and 38% in the random ones, and adoption spread over four times faster in the clusters. A second signal, from a different buddy, raised the rate of signing up by a factor of 1.67.</p>
+<p><strong>Where it fits.</strong> People responded to how many of their neighbours had adopted, which is the idea behind a threshold.</p>
+<p><strong>Where it breaks.</strong> Some people signed up after one signal, so there was no fixed threshold, only rising odds. On a lattice with six ties each and a threshold of 0.2, a single seed on this page convinces nobody.</p>
+<p><strong>Later work.</strong> Simulating a wide range of behaviours, Wan, Riedl and Lazer (<a href="https://arxiv.org/abs/2411.07907">2025</a>) find that random networks usually spread them as far or further. They raise the possibility that Centola’s six pairs of networks were an edge case.</p>
+</div><p class="hint"><a href="https://doi.org/10.1126/science.1185231">Centola (2010), The spread of behavior in an online social network experiment, Science 329, 1194–1197</a>.</p></article>
+<article class="card app"><p class="badge">Adapts the model</p><h3>Bank failures that are rare, or total</h3><div class="prose"><p><strong>The study.</strong> A simulated system of 1,000 banks that lend to one another at random. A bank fails when its losses on other banks exceed its capital buffer, set at 4% of its assets.</p>
+<p><strong>The finding.</strong> Contagion happens only within a window of average degree. It is most frequent, at about 0.8, with three to four links per bank. Above eight links it broke out at most five times in 1,000 draws, but when it did, every bank failed.</p>
+<p><strong>Where it fits.</strong> The capital buffer acts as the threshold, and lending links act as the ties. The authors build on the same mathematics of a vulnerable cluster, and they too count a contagion only above 5% of the system.</p>
+<p><strong>Where it breaks.</strong> Their links have a direction and a size, and each bank has a balance sheet. Banks don’t choose to fail, whereas people here choose to adopt.</p>
+<p><strong>Later work.</strong> Glasserman and Young (<a href="https://www.financialresearch.gov/working-papers/files/OFRwp0009_GlassermanYoung_HowLikelyContagionFinancialNetworks.pdf">2017</a>) argue that simple “domino” losses have only a limited effect, and that serious contagion needs other channels, such as fire sales or a loss of confidence.</p>
+</div><p class="hint"><a href="https://doi.org/10.1098/rspa.2009.0410">Gai and Kapadia (2010), Contagion in financial networks, Bank of England Working Paper 383; Proceedings of the Royal Society A 466</a>.</p></article>
+<article class="card app"><p class="badge extra">Disputed</p><h3>Doctors and a new antibiotic</h3><div class="prose"><p><strong>The study.</strong> In the 1950s Coleman, Katz and Menzel followed how doctors in four small Illinois cities took up tetracycline. It became a standard example of an innovation spreading through social ties.</p>
+<p><strong>The dispute.</strong> Van den Bulte and Lilien added data on advertising, and the effect of colleagues was no longer significant. The first maker had marketed the drug aggressively, to all doctors. They grant that their method could miss a weaker social effect.</p>
+<p><strong>The reply.</strong> Friedkin (<a href="https://doi.org/10.1080/00222500903221589">2010</a>) analysed the same data again, and argues that the marketing result is misleading and that the network did matter. (I have read only the abstract of this one.)</p>
+<p><strong>What it means here.</strong> Neighbours who adopt together may have influenced one another, or may have met the same advert. Data on who adopted when can’t always tell these apart, so a pattern that looks like this model isn’t evidence for it.</p>
+</div><p class="hint"><a href="https://doi.org/10.1086/320819">Van den Bulte and Lilien (2001), Medical Innovation revisited: social contagion versus marketing effort, American Journal of Sociology 106(5), 1409–1435</a>.</p></article></div>
+  </section>
+
+  <section class="words" id="check" aria-labelledby="h-check">
+    <header class="wordhead"><span class="mono">/ Check the model</span><h2 id="h-check">Does it reproduce the paper?</h2><p class="hint">Mostly yes. I ran the model at Watts's settings and measured his points from the scanned figures. Your own runs are added as you make them.</p></header>
+    <div class="checks">
+      <figure class="card panel"><figcaption><b>The cascade window</b> (his Figure 1)</figcaption><div class="fig" id="fig-window"></div><p class="hint">Orange: how often a cascade went global over 1,000 networks of 10,000 people, darker for more often. Circles: the edges Watts found. Dashes: his formula. Diamonds: your runs, filled if they went global.</p></figure>
+      <figure class="card panel"><figcaption><b>How often a cascade goes global</b> (his Figure 2b)</figcaption><div class="fig" id="fig-often"></div><p class="hint">At a threshold of 0.18. Orange: this model, 1,000 networks per point. Circles: Watts's points, where they could be read.</p></figure>
+    </div>
+    <div class="card panel">
+      <table class="table"><tr><th scope="col">Watts's result</th><th scope="col">Verdict</th><th scope="col">Detail</th></tr>
+      <tr><th scope="row">Edges of the window (Fig. 1)</th><td>Match</td><td>Upper edge 0.04 ties away on average, 0.5 at most. Lower edge within 0.1</td></tr>
+      <tr><th scope="row">Steps a global cascade takes (Fig. 2a)</th><td>Match</td><td>0.1 steps away on average, wherever 100 or more runs went global</td></tr>
+      <tr><th scope="row">How often it goes global (Fig. 2b)</th><td>Match</td><td>0.2 percentage points away on average, 3.8 at most</td></tr>
+      <tr><th scope="row">Sizes at the two edges (Fig. 3)</th><td>Match in shape</td><td>A smooth fall-off at the lower edge; tiny or nearly total at the upper one</td></tr>
+      <tr><th scope="row">One global cascade in 1,000 runs at 6.14 ties (Fig. 3)</th><td class="no">No match</td><td>I get about 21 in 1,000 with 10,000 people, and 213 with the 1,000 people his caption gives</td></tr></table>
+      <p class="hint" style="margin-top:12px">Watts gives no number for how large a “global” cascade must be. I use 5% of the population. The choice hardly moves the upper edge, but it moves the lower one: 0.8 ties with a 1% cutoff, 1.4 with 50%. His paper also contradicts itself on two details, the number of runs in Figure 1 and the number of people in Figure 3.</p>
+    </div>
+    <div class="card panel"><h2>Where this model misleads</h2><div class="prose limits"><ul>
+<li><strong>Nobody goes back.</strong> Adoption is permanent here. Real habits, apps and protests lose people too.</li>
+<li><strong>Nothing comes from outside.</strong> People react only to their neighbours. Advertising, news and prices are missing, and the tetracycline dispute shows how much that can matter.</li>
+<li><strong>All ties are equal.</strong> A close friend counts as much as an acquaintance, and everyone sees every neighbour’s choice at once.</li>
+<li><strong>The network is not a social one.</strong> A random graph has almost no clustering: here, two of your neighbours almost never know each other. Watts chose random graphs because they can be solved, and says they aren’t highly realistic.</li>
+<li><strong>Thresholds are assumed, not measured.</strong> Watts wrote that there was too little data on the sizes of real cascades to say which systems the model describes.</li>
+<li><strong>One run is one draw.</strong> Near the edges of the window, identical settings give opposite results. Use <em>Repeat</em> before drawing a conclusion.</li>
+<li><strong>Some of this page isn’t Watts.</strong> The feedback loops, the interventions, the adoption delay and every network except the random one are additions. The page labels them.</li>
+<li><strong>One of his results can’t be run here.</strong> Watts finds that networks with a power-law degree distribution are less prone to cascades. His description of those networks can’t produce the averages in his Figure 4b, so I left the option out.</li>
+</ul>
+</div></div>
+    <details class="card panel odd"><summary>Full model description (ODD protocol)</summary><div class="prose"><p>This follows the ODD protocol (Overview, Design concepts, Details) in its second update: <a href="https://www.jasss.org/23/2/7.html">Grimm et al. (2020)</a>. It describes what the code does. Names in <code>code type</code> are the names used in the R files.</p>
+<h3>1. Purpose and patterns</h3>
+<p>The purpose is to explain how a small initial shock can trigger a very large cascade in some networks and none in others, and why such cascades are rare. The model is judged by whether it reproduces these patterns from Watts (2002): a cascade window with a lower and an upper edge (Fig. 1); the frequency, size and duration of global cascades across average degree (Fig. 2); and a power law of cascade sizes at the lower edge against a two-humped distribution at the upper edge (Fig. 3).</p>
+<h3>2. Entities, state variables and scales</h3>
+<p>There is one kind of entity, a <strong>person</strong>. Ties between people are fixed unless an intervention changes them.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Meaning</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>threshold</code></td>
+<td>Share of neighbours that must have adopted</td>
+<td>Fixed number from 0 to 1</td>
+</tr>
+<tr>
+<td><code>degree</code></td>
+<td>Number of neighbours</td>
+<td>Whole number, set by the network</td>
+</tr>
+<tr>
+<td><code>on_at</code></td>
+<td>Step at which the person adopted</td>
+<td>Whole number, or empty</td>
+</tr>
+<tr>
+<td><code>how</code></td>
+<td>Why: seed, threshold reached, or shock</td>
+<td>Category</td>
+</tr>
+<tr>
+<td><code>due</code></td>
+<td>Step at which a persuaded person will adopt</td>
+<td>Used only with a delay</td>
+</tr>
+<tr>
+<td><code>here</code></td>
+<td>Whether the person is still in the network</td>
+<td>Yes or no</td>
+</tr>
+</tbody>
+</table>
+<p>Time moves in steps with no fixed length. Space plays no part. The default population is 10,000.</p>
+<h3>3. Process overview and scheduling</h3>
+<p>In each step, in this order: any intervention set for that step takes effect; then every person has one turn, in an order drawn at random for that step. On their turn, a person who hasn’t adopted compares the share of neighbours who have with their threshold, and adopts if it is reached. Changes count at once, so people later in the order see them. The run ends when a step passes with no change, no adoption is pending and no intervention is still to come.</p>
+<h3>4. Design concepts</h3>
+<ul>
+<li><strong>Basic principles.</strong> Threshold models of collective behaviour (Granovetter 1978), placed on a network. The threshold is a fraction of neighbours, not a number of them.</li>
+<li><strong>Emergence.</strong> Whether a cascade goes global, how far it spreads and how long it takes all emerge from the rule and the network. None is imposed.</li>
+<li><strong>Adaptation.</strong> People make one decision, adopt or not, by the threshold rule.</li>
+<li><strong>Objectives, learning and prediction.</strong> None. People don’t weigh payoffs, change their threshold or look ahead.</li>
+<li><strong>Sensing.</strong> People know, without error, which of their neighbours have adopted.</li>
+<li><strong>Interaction.</strong> Direct, along ties, and equally strong on each.</li>
+<li><strong>Stochasticity.</strong> The network, the thresholds (when they vary), the seeds and the order of turns. Each has its own stream of random numbers, so changing one setting doesn’t reshuffle the others.</li>
+<li><strong>Collectives.</strong> None in the rules. Communities can be detected afterwards, but they have no effect.</li>
+<li><strong>Observation.</strong> The number of adopters at each step, and for each person when they adopted and how many neighbours had done so. A cascade counts as global above 5% of the population.</li>
+</ul>
+<h3>5. Initialization</h3>
+<p>A network of <code>n</code> people is generated, by default a uniform random graph in which each pair is tied with probability z/n. Everyone gets the threshold φ, or a draw from a normal distribution truncated at 0 and 1. One person chosen at random has adopted at step 0. The same settings and random seed always give the same start.</p>
+<h3>6. Input data</h3>
+<p>None, unless a visitor uploads a list of ties, which then replaces the generated network.</p>
+<h3>7. Submodels</h3>
+<ul>
+<li><strong>Adoption</strong> (<code>take_step</code>). With k neighbours, a person needs at least φk adopters among them, and always at least one. Someone without ties never adopts.</li>
+<li><strong>Networks</strong> (<code>make_network</code>). Uniform random graph (Erdős–Rényi); ring lattice; small world, a ring lattice with each tie moved with probability p (Watts–Strogatz); scale-free by preferential attachment (Barabási–Albert); fully mixed.</li>
+<li><strong>Delay.</strong> A persuaded person adopts <code>delay</code> steps later. Not in Watts.</li>
+<li><strong>Reinforcing loop off.</strong> Only seeds and people hit by a shock can persuade others. Not in Watts.</li>
+<li><strong>Interventions</strong> (<code>act</code>). Shock: people chosen at random adopt. Hub removal: the person with the highest degree leaves, along with their ties. Rewiring: a share of ties moves to people chosen at random. Not in Watts.</li>
+<li><strong>Cascade window</strong> (<code>cascade_window</code>). Watts’s cascade condition, his Equation 5, solved for the average degree. It holds for random graphs only.</li>
+</ul>
+<p>The code is plain R and runs in R 4.5 and 4.6. <em>Save and share</em> gives a script that contains all of it.</p>
+</div></details>
+  </section>
+
+  <div class="foot-line"><span>Watts (2002). <a href="https://doi.org/10.1073/pnas.082090499">A simple model of global cascades on random networks</a>. PNAS 99(9), 5766–5771.</span><span>MODEL 001 · VERSION 0.2.0</span></div>
+  <footer class="foot-line made"><span>Made by <a href="https://profsarthak.github.io/">Sarthak Mohanty</a></span><span><a href="../credits/">Credits and licences</a></span></footer>
+</div>
+</main>
+<noscript><p class="wrap">This page runs a model in your browser, so it needs JavaScript.</p></noscript>
+<script type="module" src="../js/page.js"></script>
+</body>
+</html>
