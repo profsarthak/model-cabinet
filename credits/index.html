@@ -6,8 +6,10 @@
 <title>Credits and licences · Model Cabinet</title>
 <meta name="description" content="Who made Model Cabinet, and the software it is built on.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23161613'/%3E%3Cpolygon points='16,5 27,16 16,27 5,16' fill='%23e8531d'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="preload" href="../fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/SpaceMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css">
 <link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
@@ -38,7 +40,7 @@
   <p>One file differs from webR's own release. In <code>R.js</code>, the <a href="https://github.com/posit-dev/shinylive">Shinylive</a> project took out one condition, <code>if(!hasByteServing)</code>, so that R fetches each file whole and not in pieces, which suits GitHub Pages. The other files are as webR published them.</p>
 
   <h2>Typefaces</h2>
-  <p>Space Grotesk, Space Mono, JetBrains Mono and IBM Plex Sans, all under the <a href="https://openfontlicense.org/">SIL Open Font License</a>. They load from Google Fonts, so your browser asks Google for them.</p>
+  <p>Four families, all under the <a href="https://openfontlicense.org/">SIL Open Font License</a>: <a href="../fonts/OFL-Space-Grotesk.txt">Space Grotesk</a>, <a href="../fonts/OFL-Space-Mono.txt">Space Mono</a>, <a href="../fonts/OFL-JetBrains-Mono.txt">JetBrains Mono</a> and <a href="../fonts/OFL-IBM-Plex-Sans.txt">IBM Plex Sans</a>. This site serves them itself, as their makers published them.</p>
 
   <h2>Your data</h2>
   <p>This site has no accounts, cookies or visitor statistics of its own. The models run on your own device, and a network you upload never leaves it. GitHub hosts the site, and it logs visitors' IP addresses for security, as it does for every site it hosts.</p>
