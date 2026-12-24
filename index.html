@@ -12,15 +12,40 @@
 <link rel="preload" href="fonts/SpaceMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/home.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="home">
 <header class="status"><div class="wrap"><div><span class="dot" aria-hidden="true">◆</span><b>MODEL CABINET</b></div><div class="quiet">1 MODEL</div></div></header>
-<main class="cab">
-  <div class="cab-head"><div><div class="mono">/ Model index — select a drawer</div><p class="q">What do you want to set in motion?</p></div><div class="mono rt">Systems thinking<br>Network analysis · Agent-based modelling</div></div>
-  <div class="drawerbox"><nav class="folders" aria-label="Models"><a class="tab" href="threshold-cascades/"><span class="cover dither"><svg width="96" height="56" viewBox="0 0 96 56" fill="none" stroke="#161613" stroke-width="1.5" aria-hidden="true"><path d="M14 40L34 18L58 30L82 14M34 18L48 46L58 30L78 44M14 40L48 46L78 44L82 14"/><g fill="#e8531d"><circle cx="14" cy="40" r="5"/><circle cx="34" cy="18" r="6.5"/><circle cx="58" cy="30" r="5"/></g><g fill="#f4f3ec"><circle cx="48" cy="46" r="4.5"/><circle cx="78" cy="44" r="4.5"/><circle cx="82" cy="14" r="4.5"/></g></svg></span><span class="num">001</span><span class="name">Threshold cascades</span><span class="desc">One person adopts. Who follows?</span><span class="arw" aria-hidden="true">→</span></a></nav></div>
-  <div class="drawerfront"><span class="grip"></span><div class="dither"></div><h1>Model Cabinet<span>.</span></h1>
-    <p>Simulations of social systems. Each model is one run seen three ways: the feedback loops that drive it, the network it spreads through, and the agents whose local rules produce it. Change a parameter and watch all three respond.</p></div>
+<main>
+  <div class="home-head"><div><p class="mono">/ What do you want to set in motion?</p><h1>Model Cabinet<span aria-hidden="true">.</span></h1></div>
+    <p>Simulations of social systems. Each model is one run seen three ways: the feedback loops that drive it, the network it spreads through, and the agents whose local rules produce it.</p></div>
+  <div class="room" id="room"><section class="cabinet" data-cabinet="heterodox-economics" aria-label="Heterodox economics">
+  <div class="cornice"><h2>Heterodox economics</h2><button class="shut" hidden>Close</button></div>
+  <div class="inside"><div class="shelves" id="in-heterodox-economics"><div class="shelf"><div class="place"><div class="stand"><div class="box soon"><span aria-hidden="true">002</span></div></div><div class="edge"><b>002</b>In preparation</div></div><div class="place"><div class="stand"><div class="box soon"><span aria-hidden="true">003</span></div></div><div class="edge"><b>003</b>In preparation</div></div><div class="place none"><div class="stand"></div><div class="edge"></div></div></div>
+<div class="shelf"><div class="place none"><div class="stand"></div><div class="edge"></div></div><div class="place none"><div class="stand"></div><div class="edge"></div></div><div class="place none"><div class="stand"></div><div class="edge"></div></div></div>
+<div class="shelf"><div class="place none"><div class="stand"></div><div class="edge"></div></div><div class="place none"><div class="stand"></div><div class="edge"></div></div><div class="place none"><div class="stand"></div><div class="edge"></div></div></div></div>
+  <button class="opener" aria-expanded="false" aria-controls="in-heterodox-economics" aria-label="Open the cabinet: Heterodox economics, 2 in preparation"><span>Open the cabinet</span></button>
+  <div class="doors" aria-hidden="true"><div class="door left"><div class="face front"><span class="dots"></span><div class="trim"><div class="big-name">Heterodox<br>economics<i>.</i></div><p>2 in preparation</p></div><span class="handle"></span></div><div class="face back"></div></div><div class="door right"><div class="face front"><span class="dots"></span><div class="trim"></div><span class="handle"></span></div><div class="face back"></div></div></div></div>
+</section>
+<section class="cabinet" data-cabinet="networks" data-start="yes" aria-label="Networks">
+  <div class="cornice"><h2>Networks</h2><button class="shut" hidden>Close</button></div>
+  <div class="inside"><div class="shelves" id="in-networks"><div class="shelf"><a class="place" href="threshold-cascades/" data-model="threshold-cascades"><div class="stand"><div class="box"><span class="dots"></span><svg width="96" height="56" viewBox="0 0 96 56" fill="none" stroke="#161613" stroke-width="1.5" aria-hidden="true"><path d="M14 40L34 18L58 30L82 14M34 18L48 46L58 30L78 44M14 40L48 46L78 44L82 14"/><g fill="#e8531d"><circle cx="14" cy="40" r="5"/><circle cx="34" cy="18" r="6.5"/><circle cx="58" cy="30" r="5"/></g><g fill="#f4f3ec"><circle class="late" cx="48" cy="46" r="4.5"/><circle class="late" cx="78" cy="44" r="4.5"/><circle class="late" cx="82" cy="14" r="4.5"/></g></svg></div></div><div class="edge"><span class="name"><b>001</b>Threshold cascades</span><span class="line">One person adopts. Who follows?</span></div></a><div class="place none"><div class="stand"></div><div class="edge"></div></div><div class="place none"><div class="stand"></div><div class="edge"></div></div></div>
+<div class="shelf"><div class="place none"><div class="stand"></div><div class="edge"></div></div><div class="place none"><div class="stand"></div><div class="edge"></div></div><div class="place none"><div class="stand"></div><div class="edge"></div></div></div>
+<div class="shelf"><div class="place none"><div class="stand"></div><div class="edge"></div></div><div class="place none"><div class="stand"></div><div class="edge"></div></div><div class="place none"><div class="stand"></div><div class="edge"></div></div></div></div>
+  <button class="opener" aria-expanded="false" aria-controls="in-networks" aria-label="Open the cabinet: Networks, 1 model"><span>Open the cabinet</span></button>
+  <div class="doors" aria-hidden="true"><div class="door left"><div class="face front"><span class="dots"></span><div class="trim"><div class="big-name">Networks<i>.</i></div><p>1 model</p></div><span class="handle"></span></div><div class="face back"></div></div><div class="door right"><div class="face front"><span class="dots"></span><div class="trim"></div><span class="handle"></span></div><div class="face back"></div></div></div></div>
+</section>
+<section class="cabinet empty" data-cabinet="social-dynamics" aria-label="Social dynamics">
+  <div class="cornice"><h2>Social dynamics</h2><button class="shut" hidden>Close</button></div>
+  <div class="inside"><div class="shelves" id="in-social-dynamics"><div class="shelf"><div class="place none"><div class="stand"></div><div class="edge"></div></div><div class="place none"><div class="stand"></div><div class="edge"></div></div><div class="place none"><div class="stand"></div><div class="edge"></div></div></div>
+<div class="shelf"><div class="place none"><div class="stand"></div><div class="edge"></div></div><div class="place none"><div class="stand"></div><div class="edge"></div></div><div class="place none"><div class="stand"></div><div class="edge"></div></div></div>
+<div class="shelf"><div class="place none"><div class="stand"></div><div class="edge"></div></div><div class="place none"><div class="stand"></div><div class="edge"></div></div><div class="place none"><div class="stand"></div><div class="edge"></div></div></div></div>
+  <p class="opener"><span>Nothing in here yet</span></p>
+  <div class="doors" aria-hidden="true"><div class="door left"><div class="face front"><span class="dots"></span><div class="trim"><div class="big-name">Social<br>dynamics<i>.</i></div><p></p></div><span class="handle"></span></div><div class="face back"></div></div><div class="door right"><div class="face front"><span class="dots"></span><div class="trim"></div><span class="handle"></span></div><div class="face back"></div></div></div></div>
+</section></div>
+  <nav class="along" aria-label="Along the cabinets"><button id="prev"></button><div class="marks" id="marks" aria-hidden="true"></div><button id="next"></button></nav>
+  <script src="js/home.js"></script>
   <footer class="foot-line made"><span>Made by <a href="https://profsarthak.github.io/">Sarthak Mohanty</a></span><span><a href="credits/">Credits and licences</a></span></footer>
 </main>
 </body>
