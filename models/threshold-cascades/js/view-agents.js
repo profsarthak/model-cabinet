@@ -1,6 +1,6 @@
 // Agents view: every person as one mark, stacked by how many ties they have.
 // Each column fills from the bottom in the order people joined.
-import { ink, fit, isOn, isGone, count, percent } from "./draw.js";
+import { ink, fit, isOn, isGone, count, percent } from "../../../js/draw.js";
 
 export function createAgents(body) {
   const canvas = body.appendChild(document.createElement("canvas"));

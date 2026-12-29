@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Social Architecture of Capitalism · Model Cabinet</title>
+<meta name="description" content="If everyone starts equal, who ends up the boss? 1,000 actors begin with the same money and no jobs. They hire, spend, earn, fire and pay wages at random, within what they can afford. In a few months there is a small class of capitalists, a large class of workers, and a group without work.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23161613'/%3E%3Cpolygon points='16,5 27,16 16,27 5,16' fill='%23e8531d'/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Model Cabinet"><meta property="og:title" content="The Social Architecture of Capitalism"><meta property="og:description" content="If everyone starts equal, who ends up the boss?">
+<meta property="og:url" content="https://profsarthak.github.io/model-cabinet/social-architecture/"><meta property="og:image" content="https://profsarthak.github.io/model-cabinet/img/social-architecture.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Social Architecture of Capitalism, a simulation: If everyone starts equal, who ends up the boss?"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/SpaceMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/site.css">
+<script type="application/json" id="model">{"slug":"social-architecture","version":"0.1.0","number":"002","title":"The Social Architecture of Capitalism","shelf":"Heterodox economics","drawer":"All equal on day one. Who ends up the boss?","question":"If everyone starts equal, who ends up the boss?","lede":"1,000 actors begin with the same money and no jobs. They hire, spend, earn, fire and pay wages at random, within what they can afford. In a few months there is a small class of capitalists, a large class of workers, and a group without work.","paper":{"cite":"Wright (2005)","title":"The social architecture of capitalism","where":"Physica A 346, 589–620","url":"https://doi.org/10.1016/j.physa.2004.08.006"},"lead":"agents","params":[{"key":"money","symbol":"M/N","name":"Money per actor","unit":"coins","value":100,"published":100,"slider":[10,600,10],"literature":[50,600],"integer":true,"main":true,"source":"Wright (2005), p. 598; Borba et al. (2025), Fig. 5","note":"What everyone starts with. The total never changes."},{"key":"wage_low","symbol":"wa","name":"Lowest wage","unit":"coins a month","value":10,"published":10,"slider":[0,200,5],"literature":null,"integer":true,"main":true,"source":"Wright (2005), p. 598","note":"Each wage is drawn at random between the lowest and the highest."},{"key":"wage_high","symbol":"wb","name":"Highest wage","unit":"coins a month","value":90,"published":90,"slider":[5,300,5],"literature":null,"integer":true,"main":true,"source":"Wright (2005), p. 598","note":"Wright chose 10 to 90 because the results fit the data."},{"key":"years","symbol":"T","name":"Length of the run","unit":"years","value":5,"published":null,"slider":[1,30,1],"literature":null,"integer":true,"source":"Wright (2005), p. 598","note":"Wright runs 100 years. Starting at 5 is my choice, because long runs keep your browser busy."},{"key":"n","symbol":"N","name":"Actors","unit":"actors","value":1000,"published":1000,"slider":[50,5000,50],"literature":[100,5000],"integer":true,"source":"Wright (2005), p. 598; Borba et al. (2025), Fig. 4, go up to 102,400","note":"More actors take longer to run."},{"key":"spend","symbol":"ΦE","name":"Spending limit","unit":"of one's money at once","value":1,"published":1,"slider":[0.05,1,0.05],"literature":[0.25,1],"extra":true,"source":"Borba et al. (2026a), Fig. 4","note":"The largest share of their money anyone can spend in one go."}],"views":{"agents":{"number":"01","name":"Agents","what":"Every actor, stacked by the money they hold"},"network":{"number":"02","name":"Network","what":"Who employs whom"},"loops":{"number":"03","name":"Loops","what":"What makes firms grow, and what stops them"}},"files":["r/networks.R","r/drawn.R","r/measures.R","models/social-architecture/rules.R","models/social-architecture/page.R"]}</script>
+</head>
+<body>
+<header class="status"><div class="wrap">
+  <div><a href="../#social-architecture"><span class="dot" aria-hidden="true">◆</span>MODEL CABINET</a></div>
+  <div class="live" id="live"></div>
+  <div class="quiet">SYS.TIME <span id="clock"></span></div>
+</div></header>
+
+<main>
+<div class="subhead"><div class="wrap">
+  <div><div class="k">/ 002 — Heterodox economics</div><h1>The Social Architecture of Capitalism</h1></div>
+  <div><p><b>If everyone starts equal, who ends up the boss?</b> 1,000 actors begin with the same money and no jobs. They hire, spend, earn, fire and pay wages at random, within what they can afford. In a few months there is a small class of capitalists, a large class of workers, and a group without work.</p></div>
+</div></div>
+
+<div class="wrap">
+  <section class="result" aria-label="Result">
+    <div class="stat" id="stat">&nbsp;</div>
+    <div><p class="say" id="say" aria-live="polite">R is loading. You can read on meanwhile.</p><p class="sub" id="sub"></p></div>
+    <div class="asp"><p class="badge" id="badge">Wright's settings</p><br><button class="btn small" id="published" style="margin-top:8px">↺ As published</button></div>
+  </section>
+
+  <p class="note" id="notice" role="status" hidden></p>
+  <div class="tabs" role="tablist" aria-label="Views"><button role="tab" data-view="agents" aria-selected="true">Agents</button><button role="tab" data-view="network" aria-selected="false">Network</button><button role="tab" data-view="loops" aria-selected="false">Loops</button></div>
+  <section class="stage" aria-label="The run, in three views"><section class="card view main" data-view="agents" aria-label="Agents view"><span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span><header><span class="label"><span class="n">/01</span><b>Agents</b> <span class="what">— Every actor, stacked by the money they hold</span></span><button class="btn small enlarge" aria-label="Make Agents the main view">Enlarge</button></header><div class="body"><div class="loading"><div><p class="label what-now">Downloading R</p><div class="bar"><i></i></div><p class="hint long"></p></div></div></div><div class="foot"><span><span class="key"><svg width="10" height="10"><rect width="10" height="10" fill="#e8531d"/></svg>Capitalist</span><span class="key"><svg width="10" height="10"><rect width="10" height="10" fill="#161613"/></svg>Worker</span><span class="key"><svg width="10" height="10"><rect width="10" height="10" fill="#8a8a7e"/></svg>Unemployed</span></span><span>Numbers: actors in each band</span></div></section>
+<section class="card view" data-view="network" aria-label="Network view"><span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span><header><span class="label"><span class="n">/02</span><b>Network</b> <span class="what">— Who employs whom</span></span><button class="btn small enlarge" aria-label="Make Network the main view">Enlarge</button></header><div class="body"><div class="loading"><div><p class="label what-now">Downloading R</p><div class="bar"><i></i></div><p class="hint long"></p></div></div></div><div class="foot"><span><span class="key"><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="#e8531d" stroke="#161613" stroke-width="1.2"/></svg>Capitalist</span><span class="key"><svg width="8" height="8"><circle cx="4" cy="4" r="3" fill="#161613"/></svg>Worker, beside their employer</span><span class="key"><svg width="10" height="10"><circle cx="5" cy="5" r="3.6" fill="#f4f3ec" stroke="#8a8a7e"/></svg>Unemployed</span></span><span id="drawn"></span></div></section>
+<section class="card view" data-view="loops" aria-label="Loops view"><span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span><header><span class="label"><span class="n">/03</span><b>Loops</b> <span class="what">— What makes firms grow, and what stops them</span></span><button class="btn small enlarge" aria-label="Make Loops the main view">Enlarge</button></header><div class="body"><div class="loading"><div><p class="label what-now">Downloading R</p><div class="bar"><i></i></div><p class="hint long"></p></div></div></div><div class="foot"></div></section></section>
+
+  <section class="card desk" aria-label="Controls">
+    <div class="transport">
+      <button class="btn primary" id="play">▶ Play</button>
+      <button class="btn" id="back" aria-label="One month back">◀ Month</button>
+      <button class="btn" id="next" aria-label="One month forward">Month ▶</button>
+      <input class="scrub" type="range" id="scrub" min="0" max="1" value="0" aria-label="Month">
+      <span class="at" id="at"></span>
+      <button class="btn" id="seed">New random seed</button>
+    </div>
+    <div class="params keys" data-params="main">
+
+    </div>
+  </section>
+
+  <section class="card panel" id="lab" aria-labelledby="h-lab">
+    <header><h2 id="h-lab">Experiments</h2><div class="labtabs" role="tablist" aria-label="Kind of experiment"><button role="tab" data-pane="compare" aria-selected="true">Compare</button><button role="tab" data-pane="repeat" aria-selected="false">Repeat</button><button role="tab" data-pane="sweep" aria-selected="false">Sweep</button></div></header>
+    <div class="pane" data-pane="compare">
+      <p class="hint">Two runs side by side, on the same clock. Keep the random seed fixed to see the effect of one change alone.</p>
+      <div class="labrow"><button class="btn" id="pin">Pin this run as A</button><span class="hint" id="compare-hint">Then change a setting: run B is always the live one above.</span></div>
+      <div id="compare-body" hidden>
+        <div class="pair"><figure><figcaption class="mono"><svg width="26" height="8"><path d="M0 4H26" stroke="#161613" stroke-width="2" stroke-dasharray="6 4"/></svg> <span id="cap-a"></span></figcaption><div class="mini" id="net-a"></div></figure><figure><figcaption class="mono"><svg width="26" height="8"><path d="M0 4H26" stroke="#e8531d" stroke-width="3"/></svg> <span id="cap-b"></span></figcaption><div class="mini" id="net-b"></div></figure></div>
+        <div class="fig" id="compare-chart"></div>
+        <div class="scroll"><table class="table" id="compare-table"></table></div>
+      </div>
+    </div>
+    <div class="pane" data-pane="repeat" hidden>
+      <p class="hint">The same settings with many random seeds. Each run takes a few seconds, so start small. You can stop at any time.</p>
+      <div class="labrow"><label class="mono">Runs <select id="repeat-n"><option selected>10</option><option>25</option><option>50</option></select></label><button class="btn go" id="repeat-go">Run them</button><button class="btn stop" hidden>Stop</button><div class="bar"><i id="repeat-bar"></i></div></div>
+      <p class="note" id="repeat-warn" role="status" hidden></p><div class="fig" id="repeat-chart"></div><p class="say2" id="repeat-say" aria-live="polite"></p><p class="note" id="repeat-old" hidden>These results are for earlier settings.</p>
+      <button class="btn small" id="repeat-csv" hidden>Download these runs (CSV)</button>
+    </div>
+    <div class="pane" data-pane="sweep" hidden>
+      <p class="hint">One parameter varied over a range, with everything else held fixed and several random seeds at each value.</p>
+      <div class="labrow"><label class="mono">Parameter <select id="sweep-what"></select></label><label class="mono">From <input type="number" id="sweep-from" step="any"></label><label class="mono">to <input type="number" id="sweep-to" step="any"></label><label class="mono">Values <select id="sweep-k"><option>4</option><option selected>6</option><option>10</option></select></label><label class="mono">Runs each <select id="sweep-n"><option>1</option><option selected>2</option><option>5</option></select></label><button class="btn go" id="sweep-go">Run the sweep</button><button class="btn stop" hidden>Stop</button><div class="bar"><i id="sweep-bar"></i></div></div>
+      <p class="note" id="sweep-warn" role="status" hidden></p><div class="fig" id="sweep-chart"></div><p class="say2" id="sweep-say" aria-live="polite"></p><p class="note" id="sweep-old" hidden>These results are for earlier settings.</p>
+      <button class="btn small" id="sweep-csv" hidden>Download these runs (CSV)</button>
+    </div>
+  </section>
+
+  <div class="panels">
+    <div class="side">
+      <section class="card panel" aria-labelledby="h-set">
+        <header><h2 id="h-set">More settings</h2></header>
+        <div class="params" data-params="more"></div>
+        <p class="hint" style="margin-top:18px">On every slider, the grey band is the range used in published studies of this model and the thin line is Wright's value. You can go outside it; the page then says there is nothing to compare with.</p>
+      </section>
+      <section class="card panel" aria-labelledby="h-net">
+        <header><h2 id="h-net">The economy this month</h2></header>
+        <dl class="facts" id="facts"></dl>
+        <p class="hint" style="margin-top:14px">There is no choice of network here, no rewiring and no upload. The only ties are between employers and workers, and the rules make them.</p>
+      </section>
+    </div>
+    <div class="side">
+      <section class="card panel" aria-labelledby="h-act">
+        <header><h2 id="h-act">Intervene</h2><span class="mono" id="act-at"></span></header>
+        <div class="acts" id="acts"></div>
+        <p class="hint" style="margin-top:10px">An intervention takes effect as the next month begins. Neither of these is in Wright's paper. To change the hiring rule, use the switch in the loops view.</p>
+        <p class="note" id="act-note" role="status" hidden></p>
+        <ul class="done" id="done"></ul>
+      </section>
+      <section class="card panel" aria-labelledby="h-who">
+        <header><h2 id="h-who">Inspect an agent</h2></header>
+        <form class="lookup" id="find"><label class="mono" for="who">Actor</label><input id="who" type="number" min="1" inputmode="numeric"><button class="btn small">Show</button></form>
+        <div class="who" aria-live="polite"></div>
+      </section>
+      <section class="card panel" aria-labelledby="h-save">
+        <header><h2 id="h-save">Save and share</h2></header>
+        <div class="acts"><button class="btn" id="link">Copy a link to this run</button><button class="btn" id="script">R script that reproduces it</button><button class="btn" id="png">This view (PNG)</button><button class="btn" id="csv-steps">Time series (CSV)</button><button class="btn" id="csv-agents">Every agent (CSV)</button></div>
+        <p class="hint" id="save-say" role="status" style="margin-top:10px">A link stores the model version, settings, random seed and interventions, so it reproduces the run exactly.</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="words" id="how" aria-labelledby="h-how">
+    <header class="wordhead"><span class="mono">/ How it works</span><h2 id="h-how">How equals become bosses and workers</h2><p class="hint">Each button sets up the run at the top of the page, replacing your current settings. <b>As published</b> brings back Wright's.</p></header>
+    <section class="step"><div class="prose"><h3>One turn: look for work, spend, earn, fire, pay</h3><p>A month is 1,000 turns, one for each <strong>actor</strong> on average. In each turn one actor is picked at random. If they are unemployed, they look for an employer among everyone who isn’t a worker. The more money someone has, the likelier they are to be picked, and they hire only if they hold more than the average wage. Then somebody else, also picked at random, spends a random part of their money.</p>
+<p>That money goes into a common pool, which is all there is of a market here. If the picked actor belongs to a firm, they win a random part of the pool for its owner. If they own a firm, they fire the workers they can’t afford and pay the rest.</p>
+<p>Nobody plans, compares prices or wants anything. Wright leaves out goods, prices, banks and the state on purpose. He asks how much follows from the relation between employers and workers alone, which Marx called the <em>social relations of production</em>.</p>
+<div class="shows"><button class="btn show" data-show="{&quot;params&quot;:{},&quot;seed&quot;:1,&quot;view&quot;:&quot;agents&quot;,&quot;step&quot;:0,&quot;play&quot;:true}">Watch the published settings</button></div></div><aside><a class="qss card" href="https://profsarthak.github.io/quant-social-scientist/content/complexity/agent-based-modelling.html"><span class="mono">Why build a society out of simple rules?</span><b>Agent-Based Modelling</b><span>Emergence says macro patterns arise from micro rules.</span><span class="mono go-on">Read on QSS →</span></a></aside></section>
+<section class="step"><div class="prose"><h3>Classes that nobody assigned</h3><p>Everyone starts with 100 coins and no job. After one month of the run above there are 460 workers and 275 capitalists. The number of small employers then falls, and by the end of the first year 137 capitalists employ 660 workers. The proportions settle there, give or take. That is <strong>emergence</strong>: no rule mentions how large a class should be.</p>
+<p>The classes are steady, but the people in them are not. Over the five years an actor changes class about 14 times on average, and 77% are capitalists at some point. Wright describes it as <em>social mobility</em> within a <em>stable partition</em> of the population.</p>
+<div class="shows"><button class="btn show" data-show="{&quot;params&quot;:{},&quot;seed&quot;:1,&quot;view&quot;:&quot;network&quot;,&quot;step&quot;:1,&quot;play&quot;:false}">After one month: many tiny firms</button><button class="btn show" data-show="{&quot;params&quot;:{},&quot;seed&quot;:1,&quot;view&quot;:&quot;network&quot;,&quot;step&quot;:12,&quot;play&quot;:false}">After a year: fewer and larger</button></div></div><aside><a class="qss card" href="https://profsarthak.github.io/quant-social-scientist/content/complexity/emergence-and-self-organisation.html"><span class="mono">How can order appear that nobody designed?</span><b>Emergence &amp; Self-Organisation</b><span>A single ant is nearly mindless; an ant colony forages with collective intelligence. A neuron is not conscious; a brain is.</span><span class="mono go-on">Read on QSS →</span></a></aside></section>
+<section class="step"><div class="prose"><h3>Money makes money, until payday</h3><p>Two <strong>feedback loops</strong> pull against each other. This is my reading; Wright draws no diagram. In the <em>reinforcing</em> loop, money attracts workers, each worker is another chance to win revenue, and revenue is money. In the <em>balancing</em> loop, every worker must be paid, and an owner who has a bad month fires people.</p>
+<p>The reinforcing loop is why firms are so unequal in size. In the loops view you can switch off the part where hiring favours wealth, so that every possible employer is equally likely to be picked. In the second half of the run, the largest firm then has 17 workers on average, instead of 107.</p>
+<div class="shows"><button class="btn show" data-show="{&quot;params&quot;:{},&quot;seed&quot;:1,&quot;view&quot;:&quot;loops&quot;,&quot;step&quot;:&quot;end&quot;,&quot;play&quot;:false}">See both loops with their numbers</button></div></div><aside><a class="qss card" href="https://profsarthak.github.io/quant-social-scientist/content/complexity/popularity-and-the-long-tail.html"><span class="mono">Where else do the rich get richer?</span><b>Popularity, Rich-Get-Richer and the Long Tail</b><span>When people copy what others before them chose, popularity grows in proportion to itself.</span><span class="mono go-on">Read on QSS →</span></a></aside></section>
+<section class="step"><div class="prose"><h3>Equal again, but not for long</h3><p>Suppose all the money were shared out equally, once, while the firms stayed as they are. The <strong>Gini coefficient</strong> measures inequality: 0 when everyone holds the same, near 1 when one person holds everything. At month 30 it is 0.75. Share everything out as month 31 begins, and by the end of that month it is already back to 0.41. A month later it is 0.58, and by month 37 it is 0.67.</p>
+<p>The inequality doesn’t come from who had what at the start. It comes from the rules, so it returns.</p>
+<p>Try it: go to month 30, then press <strong>Share out all money equally</strong>.</p>
+<div class="shows"><button class="btn show" data-show="{&quot;params&quot;:{},&quot;seed&quot;:1,&quot;view&quot;:&quot;agents&quot;,&quot;step&quot;:30,&quot;play&quot;:false}">Go to month 30</button></div></div><aside><a class="qss card" href="https://profsarthak.github.io/quant-social-scientist/content/complexity/markets-without-an-auctioneer.html"><span class="mono">Can a market settle without ever standing still?</span><b>Markets Without an Auctioneer</b><span>Give agents textbook preferences, let them barter only with whoever is standing next to them, and the average price drifts to the general-equilibrium level, but the market never quite gets there.</span><span class="mono go-on">Read on QSS →</span></a></aside></section>
+<section class="step"><div class="prose"><h3>What matters is money against wages</h3><p>Give everyone twice the coins and pay twice the wages, and nothing changes except the size of the numbers. What counts is their <strong>ratio</strong>, the money per actor divided by the average wage. Borba and colleagues (2025) found it to be the one setting that matters, apart from a weak effect of the number of actors. Wright’s settings make it 2.</p>
+<p>At a ratio of 1 nothing ever happens. Hiring needs <em>more</em> than the average wage, and everyone has exactly that much. At 1.2 the economy starts, with more unemployment. At 4, twice Wright’s ratio, one firm employs 971 of the 1,000 actors by the end of the run.</p>
+<div class="shows"><button class="btn show" data-show="{&quot;params&quot;:{&quot;money&quot;:50},&quot;seed&quot;:1,&quot;view&quot;:&quot;loops&quot;,&quot;step&quot;:&quot;end&quot;,&quot;play&quot;:false}">Ratio 1: nothing starts</button><button class="btn show" data-show="{&quot;params&quot;:{&quot;money&quot;:60},&quot;seed&quot;:1,&quot;view&quot;:&quot;agents&quot;,&quot;step&quot;:&quot;end&quot;,&quot;play&quot;:false}">Ratio 1.2: more unemployment</button><button class="btn show" data-show="{&quot;params&quot;:{&quot;money&quot;:200},&quot;seed&quot;:1,&quot;view&quot;:&quot;network&quot;,&quot;step&quot;:&quot;end&quot;,&quot;play&quot;:false}">Ratio 4: one giant firm</button></div></div><aside></aside></section>
+<section class="step"><div class="prose"><h3>A few giants and many small firms</h3><p>Most firms have a handful of workers and a few are enormous. Wright fits a <strong>power law</strong> to their sizes: each time size doubles, firms become rarer by the same factor. His exponent is 1.038, close to the 1.059 that he quotes from Axtell for the United States.</p>
+<p>I can recover his line from his published points, but only by leaving out firms with more than about 100 workers. With every size included, the slope is much flatter (−1.38 instead of −2.04). The paper doesn’t mention a cutoff. So the pattern is real in this model, but how well a power law describes it depends on where you stop looking.</p>
+<div class="shows"><button class="btn show" data-show="{&quot;params&quot;:{},&quot;seed&quot;:1,&quot;view&quot;:&quot;network&quot;,&quot;step&quot;:36,&quot;play&quot;:false}">Month 36 of the published run</button></div></div><aside><a class="qss card" href="https://profsarthak.github.io/quant-social-scientist/content/complexity/power-laws-and-scaling.html"><span class="mono">How do you know it is a power law?</span><b>Power Laws &amp; Scaling</b><span>Pick a person at random and you can guess their height to within a few inches: there is a typical human, and nobody is ten times the average.</span><span class="mono go-on">Read on QSS →</span></a></aside></section>
+  </section>
+
+  <section class="words" id="real" aria-labelledby="h-real">
+    <header class="wordhead"><span class="mono">/ In the real world</span><h2 id="h-real">Where the model has been put to work</h2><p class="hint">Two studies, with where each fits this model and where it doesn't. The label says what kind of support it gives.</p></header>
+    <div class="apps"><article class="card app"><p class="badge">Tests the idea</p><h3>Wealth, wages and inequality in rich countries</h3><div class="prose"><p><strong>The study.</strong> In this model, inequality rises with the ratio of money per person to the average wage. The authors looked for the same pattern in 22 advanced economies from 1995 to 2019, using wealth per adult and average pay.</p>
+<p><strong>The finding.</strong> Over all countries together, the ratio and the inequality of incomes moved closely together (rank correlation 0.95). Country by country it is less tidy. For incomes, 13 countries showed a clear positive link and 3 a negative one. For wealth it was 13 against 5.</p>
+<p><strong>Where it fits.</strong> The ratio is the setting that matters most here, so this is the model’s clearest claim about the real world.</p>
+<p><strong>Where it breaks.</strong> The authors say plainly that this is an association, not a cause. Their measure of wealth counts property and other assets, minus debts, and it can grow. Here wealth is coins, and the total is fixed.</p>
+<p><strong>How much weight to give it.</strong> It is a preprint, by authors who work on this model. I found no independent test.</p>
+</div><p class="hint"><a href="https://arxiv.org/abs/2610.24192">de Borba, Gonçalves and Anteneodo (2026b), The wealth-to-salary ratio: a simple indicator of inequality, arXiv 2610.24192</a>.</p></article>
+<article class="card app"><p class="badge">Uses the model</p><h3>If people spend more, who gains?</h3><div class="prose"><p><strong>The study.</strong> The same group changed how much people may spend at once, and how often they spend.</p>
+<p><strong>The finding.</strong> More spending raises total revenue and inequality together. Wages are fixed, so the extra money goes to owners, and the share of income that workers receive falls.</p>
+<p><strong>Where it fits.</strong> You can repeat one part here with the <em>Spending limit</em> setting. When nobody can spend more than a quarter of their money at once, the Gini coefficient averages 0.40 over the second half of the run, against 0.68 at Wright’s settings.</p>
+<p><strong>Where it breaks.</strong> It follows from a wage that never changes. In a variant where workers bargain, the authors find that inequality can move either way. In a real economy, more demand can also raise wages and output, and neither can happen here.</p>
+</div><p class="hint"><a href="https://doi.org/10.1140/epjs/s11734-026-02372-1">de Borba, Anteneodo and Gonçalves (2026a), Can rising consumption deepen inequality?, European Physical Journal Special Topics 235, 7513–7523</a>.</p></article></div>
+  </section>
+
+  <section class="words" id="check" aria-labelledby="h-check">
+    <header class="wordhead"><span class="mono">/ Check the model</span><h2 id="h-check">Does it reproduce the paper?</h2><p class="hint">Yes for the headline, and for most of the rest. I ran 200 economies for 100 years each at Wright's settings, and measured his points from the published figures.</p></header>
+    <div class="checks">
+      <figure class="card panel"><figcaption><b>How large each class is</b> (his Figure 1)</figcaption><div class="fig" id="fig-classes"></div><p class="hint">Orange: this model, one dot for each of 200 runs. Upright lines: Wright's averages. Circles: a rerun by Greenberg and Gao (2024) with 5,000 actors, measured from their chart.</p></figure>
+      <figure class="card panel"><figcaption><b>How large firms are</b> (his Figure 2)</figcaption><div class="fig" id="fig-sizes"></div><p class="hint">Firms counted once a month for 15 years, on logarithmic scales. Orange: this model, the average of 200 runs. Circles: Wright's points.</p></figure>
+    </div>
+    <div class="card panel">
+      <table class="table"><tr><th scope="col">Wright's result</th><th scope="col">Verdict</th><th scope="col">Detail</th></tr>
+      <tr><th scope="row">Workers, 71.2% (Fig. 1)</th><td>Match</td><td>70.9% here, 70.3 to 71.6 in 95% of runs</td></tr>
+      <tr><th scope="row">Capitalists, 12.3%</th><td>Match</td><td>12.2% here, 11.8 to 12.6 in 95% of runs</td></tr>
+      <tr><th scope="row">Unemployed, 16.6%</th><td>Match</td><td>16.9% here, 16.5 to 17.2 in 95% of runs</td></tr>
+      <tr><th scope="row">Firm sizes, slope −2.038 (Fig. 2)</th><td>Match, with a cutoff</td><td>−2.07 here for firms of up to 100 workers, which is the only way I can recover his line from his own points</td></tr>
+      <tr><th scope="row">18 firms close each month (p. 602)</th><td>Match</td><td>18.0 a month here</td></tr>
+      <tr><th scope="row">Tails of income and money, −1.3 and −1.4 (Figs 8 and 9)</th><td>Match, loosely</td><td>−1.41 and −1.42 here. Both slopes depend a good deal on the range that is fitted</td></tr>
+      <tr><th scope="row">Wage share, 55% (Fig. 7)</th><td class="no">Slightly off</td><td>53.9% here, 53.0 to 54.7 in 95% of runs</td></tr></table>
+      <p class="hint" style="margin-top:12px"><b>Another team got something different.</b> In Greenberg and Gao's rerun, capitalists outnumber the unemployed. With 5,000 actors I get 11.5% capitalists and 17.5% unemployed, so the size of the population doesn't explain it. One detail might explain a part. Wright's formula for firing has brackets that he doesn't explain, and I read them as rounding down. Rounding to the nearest whole number instead gives 15.7% and 14.4%, which moves towards their result and away from Wright's. I don't know what their code does.</p>
+      <p class="hint" style="margin-top:8px">The paper also disagrees with itself in places. It says classes were counted once a year, but its Figure 1 holds about 1,300 counts, which fits once a month for 100 years.</p>
+    </div>
+    <div class="card panel"><h2>Where this model misleads</h2><div class="prose limits"><ul>
+<li><strong>Nothing is produced.</strong> Money only changes hands, and the total is fixed. McCauley (2006) objects to economic models that conserve money, because credit creates and destroys it. Wright leaves production and banking out on purpose, and says the model should be extended.</li>
+<li><strong>Owner and firm share one purse.</strong> A capitalist can spend the wage bill on themselves, and one bad draw can close a large firm.</li>
+<li><strong>Firms are born and die far too fast.</strong> About 18 of some 120 firms close every month. Wright says so himself: in the United States about 10% close in a year.</li>
+<li><strong>Unemployment is high, and it isn’t the usual measure.</strong> Everyone without a job counts, and nobody can work for themselves.</li>
+<li><strong>Giants are too large.</strong> One firm can employ most of the population. Wright points this out, and suggests that one owner per firm is part of the reason.</li>
+<li><strong>The wage interval was chosen to fit.</strong> Wright picked 10 to 90 after looking at the results. The match with real class sizes is therefore weaker evidence than it looks.</li>
+<li><strong>Many models make the same patterns.</strong> Wright himself cites two others, with different rules, that also produce firm sizes like a power law. Matching a pattern doesn’t show that these rules are the right ones.</li>
+<li><strong>Five years can be too short.</strong> With much more money per actor than Wright’s, the economy may not have settled by the end of a run.</li>
+<li><strong>Some of this page isn’t Wright.</strong> The feedback loops, the hiring switch and both interventions are additions. The spending limit comes from Borba and colleagues.</li>
+</ul>
+</div></div>
+    <details class="card panel odd"><summary>Full model description (ODD protocol)</summary><div class="prose"><p>This follows the ODD protocol (Overview, Design concepts, Details) in its second update: <a href="https://www.jasss.org/23/2/7.html">Grimm et al. (2020)</a>. It describes what the code does. Names in <code>code type</code> are the names used in the R files.</p>
+<h3>1. Purpose and patterns</h3>
+<p>The purpose is to find out which regularities of a capitalist economy follow from the relation between employers and workers alone. The model is judged by whether it reproduces these patterns from Wright (2005): the size of the three classes (Fig. 1); the distribution of firm sizes (Fig. 2); the number of firms that close (section 3.4); the shares of wages and profits (Fig. 7); and the distributions of income and money (Figs 8 and 9).</p>
+<h3>2. Entities, state variables and scales</h3>
+<p>There is one kind of entity, an <strong>actor</strong>, and one shared quantity, the market pool.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Meaning</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>money</code></td>
+<td>Coins held</td>
+<td>Whole number, 0 or more</td>
+</tr>
+<tr>
+<td><code>employer</code></td>
+<td>Who the actor works for</td>
+<td>Number of another actor, or 0</td>
+</tr>
+<tr>
+<td><code>workers</code></td>
+<td>How many actors work for them</td>
+<td>Whole number</td>
+</tr>
+<tr>
+<td><code>pool</code></td>
+<td>Money spent but not yet earned by a firm</td>
+<td>Whole number</td>
+</tr>
+</tbody>
+</table>
+<p>Class follows from these. A capitalist has at least one worker, a worker has an employer, and anyone else is unemployed. Nobody can be two of these. Time moves in months, and a year is 12 months. Space plays no part.</p>
+<h3>3. Process overview and scheduling</h3>
+<p>A month has as many turns as there are actors. In each turn, in this order: one actor is picked at random; if unemployed, they look for an employer; another actor spends; if the picked actor belongs to a firm, it earns revenue; if they own one, they fire and then pay. Every change counts at once. Some actors are picked several times in a month and others not at all. An intervention takes effect before the first turn of its month.</p>
+<h3>4. Design concepts</h3>
+<ul>
+<li><strong>Basic principles.</strong> Marx’s distinction between the social relations of production and the forces of production. Where nothing is known about a choice, it is drawn from a uniform distribution.</li>
+<li><strong>Emergence.</strong> The size of each class, firm sizes, the shares of wages and profits and the inequality of money all emerge. None is imposed.</li>
+<li><strong>Adaptation.</strong> Almost none. Owners fire workers they can’t expect to pay.</li>
+<li><strong>Objectives, learning and prediction.</strong> None, except that owners compare their money with the average wage bill.</li>
+<li><strong>Sensing.</strong> A firm knows its own money and its number of workers. Hiring uses everyone’s money, but as a tendency, not as something the unemployed know.</li>
+<li><strong>Interaction.</strong> Direct between employers and workers. Everyone else meets only through the pool.</li>
+<li><strong>Stochasticity.</strong> Who acts, who hires, who spends and how much, how much revenue is earned, who is fired and what each wage is.</li>
+<li><strong>Collectives.</strong> Firms: an owner and their workers.</li>
+<li><strong>Observation.</strong> At the end of every month, each actor’s money and employer, and the totals for the month.</li>
+</ul>
+<h3>5. Initialization</h3>
+<p>Every actor has the same money and no employer, and the pool is empty. The same settings and random seed always give the same run.</p>
+<h3>6. Input data</h3>
+<p>None.</p>
+<h3>7. Submodels</h3>
+<ul>
+<li><strong>Hiring.</strong> A possible employer is anyone without an employer, other than the actor looking for work. The chance of being picked is proportional to money. The one picked hires only if they hold more than the average wage.</li>
+<li><strong>Expenditure.</strong> A uniform whole number of coins from 0 to all of the spender’s money. With a spending limit, up to that share of it (Borba et al. 2026a).</li>
+<li><strong>Market sample.</strong> A uniform whole number of coins from 0 to the whole pool, paid to the owner.</li>
+<li><strong>Firing.</strong> The number a firm can keep is its money divided by the average wage, rounded down. Those to go are picked at random.</li>
+<li><strong>Wages.</strong> A uniform whole number from the lowest to the highest wage. If the owner can’t afford it, a new amount is drawn between 0 and what they have left.</li>
+<li><strong>Interventions</strong> (<code>act</code>). Closing the largest firm fires all its workers and leaves the owner their money. Sharing out divides all actors’ money equally and leaves the pool and the firms alone. Neither is in Wright.</li>
+</ul>
+<p>Six details are not settled by the paper. The code leaves an actor out of their own list of employers, rounds down when firing, starts the economy once only, uses whole coins, pays workers in random order, and hires nobody when no possible employer has money. I ran other readings of four of them. Only the rounding matters: see <em>Does it reproduce the paper?</em></p>
+<p>The code is plain R and runs in R 4.5 and 4.6. <em>Save and share</em> gives a script that contains all of it.</p>
+</div></details>
+  </section>
+
+  <div class="foot-line"><span>Wright (2005). <a href="https://doi.org/10.1016/j.physa.2004.08.006">The social architecture of capitalism</a>. Physica A 346, 589–620.</span><span>MODEL 002 · VERSION 0.1.0</span></div>
+  <footer class="foot-line made"><span>Made by <a href="https://profsarthak.github.io/">Sarthak Mohanty</a></span><span><a href="../credits/">Credits and licences</a></span></footer>
+</div>
+</main>
+<noscript><p class="wrap">This page runs a model in your browser, so it needs JavaScript.</p></noscript>
+<script type="module" src="../js/page.js"></script>
+</body>
+</html>

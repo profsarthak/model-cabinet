@@ -1,5 +1,5 @@
 // Network view: a sample of people around the first one, and the ties between them.
-import { ink, cats, fit, isOn, isGone, count } from "./draw.js";
+import { ink, cats, fit, isOn, isGone, count } from "../../../js/draw.js";
 
 // A spring layout (Fruchterman & Reingold 1991): ties pull, everyone pushes. The start
 // depends only on the number of people, so the same run is always drawn the same way.

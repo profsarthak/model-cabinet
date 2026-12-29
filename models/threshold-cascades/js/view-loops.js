@@ -1,6 +1,6 @@
 // Loops view: the two feedback loops with live numbers, people on over time, and
 // where the current settings sit against the tipping points.
-import { ink, count } from "./draw.js";
+import { ink, count } from "../../../js/draw.js";
 
 const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; };
 const arrow = (x, y, turn, color) => `<path d="M0 0L-9 -5L-9 5Z" transform="translate(${x} ${y}) rotate(${turn})" fill="${color}"/>`;
